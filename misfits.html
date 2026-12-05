@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Misfits Society | a hellofromfemale demo</title>
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Caveat:wght@500;700&display=swap">
+<style>
+/* VOICE  occasion: a secret society's archive, witty first, tender at the end
+   IDEA   a clandestine college dossier: parchment documents on a dark oak desk, wax seals, margin notes, a 1960s match programme
+   PICTURE the society crest (shield, quill, laced leather football) and, later, a sealed envelope
+   COLOUR near-black oak, parchment, burgundy, forest green, antique gold
+   TYPE   IM Fell English (old printed), Cormorant Garamond (text), Caveat (hand annotations)
+   LAYOUT one room at a time; each room is a single document centred on the desk, stacking cleanly on phones */
+:root{color-scheme:dark;--desk:#15100d;--desk2:#211915;--paper:#efe3c8;--paper2:#e4d3ae;--ink:#2a1a14;--soft:#6b5444;--wine:#6f1a26;--wine2:#8d2433;--moss:#1f3a2c;--moss2:#2d5240;--gold:#b8914a;--gold2:#d9b878;--hand:#22418a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(120% 80% at 50% 0%,#2a1f19 0%,var(--desk) 60%) fixed,var(--desk);color:var(--paper);font:500 19px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip;min-height:100svh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.room{display:none;padding:clamp(20px,4vw,56px) max(4vw,16px) 64px;max-width:1120px;margin:0 auto;animation:enter .7s ease both}
+.room.on{display:block}
+@keyframes enter{from{opacity:0;transform:translateY(14px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.doc{position:relative;background:linear-gradient(170deg,var(--paper) 0%,var(--paper2) 100%);color:var(--ink);border-radius:3px;padding:clamp(22px,5vw,56px);box-shadow:0 1px 0 #fff6 inset,0 24px 60px #0009,0 2px 6px #0007}
+.doc::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:3px;box-shadow:inset 0 0 90px #8a5a2a40;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence baseFrequency='.012 .04' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E")}
+.doc>*{position:relative;z-index:1}
+.note{font-family:Caveat,cursive;color:var(--hand);font-size:23px;line-height:1.2}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 26px;border:1px solid var(--gold);background:var(--wine);color:var(--paper);font-family:"IM Fell English SC",serif;font-size:20px;border-radius:2px;box-shadow:inset 0 0 0 3px var(--wine),inset 0 0 0 4px #d9b87866;transition:background .2s,transform .1s}
+.btn:hover{background:var(--wine2)}.btn:active{transform:translateY(1px)}
+.btn.moss{background:var(--moss);box-shadow:inset 0 0 0 3px var(--moss),inset 0 0 0 4px #d9b87866}.btn.moss:hover{background:var(--moss2)}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);border:0;margin:22px 0}
+.kicker{font-family:"IM Fell English",serif;font-style:italic;color:var(--soft);font-size:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ ROOM 1 · THE ENTRANCE ============ -->
+<style>
+#gate{text-align:center}
+.crest{width:min(300px,62vw);margin:4px auto 10px;display:block;filter:drop-shadow(0 18px 30px #000a)}
+.gate-title{font-size:clamp(40px,8vw,84px);color:var(--paper)}
+.est{font-family:"IM Fell English",serif;font-style:italic;color:var(--gold2);font-size:22px;margin:8px 0 6px}
+.motto{max-width:34ch;margin:0 auto 28px;font-size:22px;color:#e8d9bb}
+.riddle{max-width:620px;margin:26px auto 0;text-align:left;display:none}
+.riddle.on{display:block;animation:enter .6s ease both}
+.riddle h2{font-size:30px;margin-bottom:10px}
+.ans{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ans input{flex:1 1 220px;font:600 18px "Cormorant Garamond",serif;min-height:48px;padding:8px 14px;background:#fffaf0;color:var(--ink);border:1px solid #8a6a4a;border-radius:2px}
+.verdict{min-height:1.6em;margin-top:12px;font-style:italic}
+.verdict.bad{color:var(--wine)}.verdict.good{color:var(--moss)}
+</style>
+<section class="room on" id="gate" aria-label="The entrance">
+  <svg class="crest" viewBox="0 0 300 340" aria-hidden="true">
+    <defs>
+      <linearGradient id="sh" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8d2433"/><stop offset="1" stop-color="#4a0f18"/></linearGradient>
+      <linearGradient id="gd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ecd08f"/><stop offset="1" stop-color="#9c7536"/></linearGradient>
+      <radialGradient id="ball" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#c58a4e"/><stop offset=".6" stop-color="#8a5228"/><stop offset="1" stop-color="#4e2b12"/></radialGradient>
+    </defs>
+    <path d="M150 18 L262 52 Q266 190 150 300 Q34 190 38 52 Z" fill="url(#sh)" stroke="url(#gd)" stroke-width="7"/>
+    <path d="M150 34 L248 63 Q250 182 150 280 Q50 182 52 63 Z" fill="none" stroke="#d9b87855" stroke-width="1.5"/>
+    <path d="M150 34 L150 280 Q250 182 248 63 Z" fill="#1f3a2c" opacity=".55"/>
+    <!-- quill -->
+    <g transform="rotate(-38 150 160)">
+      <path d="M150 52 C178 82 182 150 156 236 L150 262 L146 236 C120 150 124 82 150 52 Z" fill="#efe3c8"/>
+      <path d="M150 52 C162 80 160 160 150 262" stroke="#9c8462" stroke-width="2" fill="none"/>
+      <g stroke="#cbb892" stroke-width="1.2">
+        <path d="M150 90 l-18 14 M150 110 l-20 14 M150 130 l-20 14 M150 150 l-18 14 M150 92 l17 12 M150 114 l19 12 M150 136 l18 12"/>
+      </g>
+    </g>
+    <!-- leather ball -->
+    <circle cx="150" cy="168" r="50" fill="url(#ball)" stroke="#2e1708" stroke-width="2.5"/>
+    <path d="M110 140 Q150 160 190 140 M104 178 Q150 200 196 178 M150 118 Q132 168 150 218 M150 118 Q168 168 150 218" fill="none" stroke="#2e1708" stroke-width="2"/>
+    <g stroke="#f2e3c2" stroke-width="2.2" stroke-linecap="round"><path d="M143 140 h14 M142 150 h16 M142 160 h16 M143 170 h14"/></g>
+    <path d="M122 140 A40 40 0 0 1 150 126" stroke="#f0c993" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>
+    <!-- ribbon -->
+    <path d="M24 262 L60 252 L60 292 L24 300 L38 281 Z M276 262 L240 252 L240 292 L276 300 L262 281 Z" fill="#7a5a2a"/>
+    <path d="M52 248 Q150 228 248 248 L248 290 Q150 270 52 290 Z" fill="url(#gd)" stroke="#5e4320" stroke-width="1.5"/>
+    <path id="rb" d="M70 276 Q150 258 230 276" fill="none"/>
+    <text font-family="IM Fell English SC, serif" font-size="27" fill="#3a1208" letter-spacing="3"><textPath href="#rb" startOffset="50%" text-anchor="middle">MISFITS</textPath></text>
+    <text x="150" y="328" text-anchor="middle" font-family="IM Fell English SC, serif" font-size="17" fill="#d9b878" letter-spacing="4">MMXVII</text>
+  </svg>
+  <h1 class="gate-title">The Misfits Society</h1>
+  <p class="est">Est. circa 2017</p>
+  <p class="motto">An institution of questionable manners and remarkably consequential vocabulary.</p>
+  <button class="btn" id="askAdmit">Request Admission</button>
+
+  <div class="riddle doc" id="riddle">
+    <p class="kicker">The porter peers at you over his spectacles.</p>
+    <h2>Admission, naturally, is not free.</h2>
+    <p>Answer the porter's riddle:</p>
+    <p><em>“Every man in the group chat insists he has won me. Not one of them has ever conceded me. I am started over nothing, I can last for days, and I have ended more friendships than football. What am I?”</em></p>
+    <form class="ans" id="riddleForm">
+      <label for="riddleIn" class="kicker" style="flex-basis:100%">Your answer</label>
+      <input id="riddleIn" autocomplete="off" placeholder="Write it plainly…">
+      <button class="btn moss" type="submit">Submit</button>
+    </form>
+    <p class="verdict" id="riddleV" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- ============ ROOM 2 · THE INITIATION ============ -->
+<style>
+.exam-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 18px;margin-bottom:6px}
+.exam-head .dept{font-family:"IM Fell English SC",serif;color:var(--wine);font-size:19px}
+.exam-q{font-size:clamp(30px,5vw,46px);margin:8px 0 16px}
+.exam-p{font-size:21px;max-width:60ch}
+.opts{display:grid;gap:10px;margin:20px 0 6px}
+.opt{text-align:left;min-height:52px;padding:12px 16px 12px 52px;position:relative;background:#fffaf0aa;border:1px solid #a08262;color:var(--ink);font-size:20px;border-radius:2px;transition:background .15s,border-color .15s}
+.opt::before{content:attr(data-k);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:1.5px solid var(--soft);border-radius:50%;display:grid;place-items:center;font:600 15px "IM Fell English SC",serif;color:var(--soft)}
+.opt:hover{background:#fffaf0;border-color:var(--wine)}
+.opt.picked{border-color:var(--wine);background:#fff6e8}
+.opt.wrong{opacity:.45;text-decoration:line-through}
+.opt.right{border-color:var(--moss);background:#e9f0e4}
+.watch{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.watch .eye{font-family:"IM Fell English SC",serif;color:var(--soft);font-size:16px}
+.remark{border-left:3px solid var(--gold);padding:6px 0 6px 16px;margin:16px 0 0;font-style:italic;font-size:20px;display:none}
+.remark.on{display:block;animation:enter .45s ease both}
+.pips{display:flex;gap:8px}.pips i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--wine)}.pips i.done{background:var(--wine)}
+.stamp{position:absolute;right:clamp(10px,4vw,40px);top:clamp(10px,3vw,30px);width:120px;height:120px;display:none;z-index:3}
+.stamp.on{display:block;animation:stamp .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{from{transform:scale(2.4) rotate(-30deg);opacity:0}to{transform:rotate(-12deg);opacity:1}}
+</style>
+<section class="room" id="exam" aria-label="The initiation">
+  <div class="doc">
+    <svg class="stamp" id="stamp" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#8d2433" stroke-width="5"/><circle cx="60" cy="60" r="45" fill="none" stroke="#8d2433" stroke-width="1.5"/><text x="60" y="56" text-anchor="middle" font-family="IM Fell English SC,serif" font-size="17" fill="#8d2433">ADMITTED</text><text x="60" y="76" text-anchor="middle" font-family="IM Fell English SC,serif" font-size="12" fill="#8d2433">M · S · MMXVII</text></svg>
+    <div class="exam-head"><span class="dept" id="exDept"></span><span class="pips" id="pips"></span></div>
+    <h2 class="exam-q" id="exTitle"></h2>
+    <p class="exam-p" id="exText"></p>
+    <div class="opts" id="exOpts"></div>
+    <p class="remark" id="exRemark" aria-live="polite"></p>
+    <div class="watch"><span class="eye">The examiner is watching.</span><button class="btn moss" id="exNext" hidden>Proceed</button></div>
+  </div>
+</section>
+
+<!-- ============ ROOM 3 · THE ARCHIVE ============ -->
+<style>
+.arch-top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 40px;align-items:end;margin-bottom:26px}
+.arch-top h2{font-size:clamp(36px,6vw,60px);color:var(--paper)}
+.arch-top p{color:#dccbaa;margin:10px 0 0}
+.progress{font-family:"IM Fell English",serif;font-style:italic;color:var(--gold2);text-align:right}
+.bar{height:6px;background:#ffffff14;margin-top:8px;border-radius:3px;overflow:hidden}.bar b{display:block;height:100%;width:0;background:var(--gold);transition:width .6s}
+.drawers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.drawer{text-align:left;background:linear-gradient(180deg,#3a2a21,#2a1e18);border:1px solid #5a4230;color:var(--paper);padding:20px 20px 18px;border-radius:2px;min-height:150px;display:grid;grid-template-rows:auto 1fr auto;gap:8px;position:relative;box-shadow:0 10px 24px #0007;transition:transform .2s,border-color .2s}
+.drawer:hover{transform:translateY(-3px);border-color:var(--gold)}
+.drawer .no{font-family:"IM Fell English",serif;font-style:italic;color:var(--gold2);font-size:16px}
+.drawer h3{font-size:25px}
+.drawer .sub{color:#cdb994;font-size:17px;line-height:1.35}
+.drawer .handle{width:64px;height:10px;border-radius:5px;background:linear-gradient(#e2c68a,#8a6a30);justify-self:end}
+.drawer.seen::after{content:"Inspected";position:absolute;right:14px;top:14px;font:15px "IM Fell English SC",serif;color:var(--gold2);border:1px solid var(--gold);padding:1px 8px;transform:rotate(4deg)}
+.secret{background:none;border:0;padding:6px;margin:18px 0 0 auto;display:block;font-family:Caveat,cursive;font-size:20px;color:#c9b38a99;transform:rotate(-2deg)}
+.secret:hover{color:var(--gold2)}
+.envelope-call{display:none;margin-top:28px;text-align:center}
+.envelope-call.on{display:block;animation:enter .7s ease both}
+.envelope-call p{color:var(--gold2);font-style:italic;font-size:22px}
+/* dossier overlay */
+.dossier{position:fixed;inset:0;background:#0b0806e6;display:none;overflow-y:auto;padding:clamp(12px,4vw,48px) max(3vw,12px);z-index:20}
+.dossier.on{display:block;animation:enter .4s ease both}
+.dossier .doc{max-width:900px;margin:0 auto}
+.close{position:sticky;top:0;float:right;margin:-8px -8px 0 0;min-width:44px;min-height:44px;background:var(--ink);color:var(--paper);border:1px solid var(--gold);border-radius:50%;font-size:22px;z-index:4}
+.dossier h3{font-size:clamp(30px,5vw,44px);margin-bottom:6px}
+.dossier .lede{font-size:21px;color:var(--soft);font-style:italic;margin:0 0 18px}
+.members{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.member{border:1px solid #a0826280;padding:16px;background:#fffaf060}
+.member h4{font:24px "IM Fell English SC",serif;margin:0}
+.member .role{color:var(--wine);font-style:italic;margin:2px 0 8px}
+.member p{margin:0;font-size:18px}
+.maxims{counter-reset:m;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.maxims li{counter-increment:m;display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:start;font-size:20px}
+.maxims li::before{content:counter(m,upper-roman);font:26px "IM Fell English SC",serif;color:var(--wine);text-align:right}
+.maxims small{display:block;color:var(--soft);font-style:italic;font-size:17px}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.word{min-height:150px;text-align:left;border:1px solid #a08262;background:#fffaf080;color:var(--ink);padding:16px;border-radius:2px;display:flex;flex-direction:column;gap:6px}
+.word b{font:26px "IM Fell English SC",serif;font-weight:400}
+.word i{color:var(--soft);font-size:16px}
+.word span{font-size:18px;display:none}
+.word.open{background:#fff6e4;border-color:var(--wine)}.word.open span{display:block}.word.open i{display:none}
+.report{width:100%;border-collapse:collapse;font-size:18px}
+.report th{font:400 17px "IM Fell English SC",serif;text-align:left;border-bottom:2px solid var(--ink);padding:8px 6px;color:var(--wine)}
+.report td{border-bottom:1px solid #a0826270;padding:10px 6px;vertical-align:top}
+.report td:last-child{font-family:Caveat,cursive;color:var(--hand);font-size:22px;line-height:1.15}
+.scroll{overflow-x:auto}
+/* match programme */
+.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.prog-cover{background:var(--wine);color:var(--paper);padding:22px;border:6px double var(--gold2);text-align:center}
+.prog-cover .price{display:flex;justify-content:space-between;font:16px "IM Fell English SC",serif;color:var(--gold2)}
+.prog-cover h4{font:clamp(30px,5vw,42px)/1 "IM Fell English SC",serif;margin:14px 0 4px}
+.prog-cover .vs{font-style:italic;color:#f1d9b0}
+.pitch{width:100%;display:block;margin:12px 0 6px;background:var(--moss);border:2px solid #d9b87888}
+.sheet dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;margin:0;font-size:19px}
+.sheet dt{font-family:"IM Fell English SC",serif;color:var(--wine)}
+.sheet dd{margin:0}
+.sample{font-size:15px;color:var(--soft);font-style:italic;margin-top:16px}
+@media(max-width:720px){.arch-top{grid-template-columns:1fr}.progress{text-align:left}.prog{grid-template-columns:1fr}.report{font-size:16px}}
+</style>
+<section class="room" id="archive" aria-label="The archive">
+  <div class="arch-top">
+    <div>
+      <h2>The Archive</h2>
+      <p>Five departments. Each drawer holds a record of the society's influence, kept without permission and catalogued without apology. Inspect them all and something will be left for you.</p>
+    </div>
+    <div class="progress"><span id="progTxt">0 of 5 departments inspected</span><div class="bar"><b id="progBar"></b></div></div>
+  </div>
+  <div class="drawers" id="drawers"></div>
+  <button class="secret" id="secretBtn" aria-label="A faint pencil note in the margin">psst, small note in the margin →</button>
+  <div class="envelope-call" id="envCall">
+    <p>A sealed envelope has appeared on the desk. It bears your name, which is to say all of yours.</p>
+    <button class="btn" id="toLetter">Take the envelope</button>
+  </div>
+</section>
+
+<div class="dossier" id="dossier" role="dialog" aria-modal="true" aria-labelledby="dosTitle">
+  <div class="doc"><button class="close" id="dosClose" aria-label="Close">×</button><div id="dosBody"></div></div>
+</div>
+
+<!-- ============ ROOM 4 · THE LETTER ============ -->
+<style>
+#letter{max-width:820px}
+.env{display:block;width:min(520px,100%);margin:10px auto 0;background:none;border:0;padding:0;cursor:pointer}
+.env svg{width:100%;display:block;filter:drop-shadow(0 20px 30px #000a)}
+.env-cap{text-align:center;color:var(--gold2);font-style:italic;margin-top:14px}
+.seal-break{animation:crack .7s ease forwards}
+@keyframes crack{60%{transform:scale(1.08) rotate(6deg)}100%{transform:scale(.2) rotate(40deg);opacity:0}}
+.letter{display:none}
+.letter.on{display:block;animation:unfold 1s ease both;transform-origin:top}
+@keyframes unfold{from{opacity:0;transform:perspective(900px) rotateX(-35deg)}to{opacity:1;transform:none}}
+.letter h2{font-size:clamp(30px,5vw,42px);color:var(--wine)}
+.letter p{font-size:21px;line-height:1.6;max-width:62ch}
+.letter .sal{font-family:"IM Fell English",serif;font-style:italic;font-size:24px}
+.sign{font-family:Caveat,cursive;font-size:44px;color:var(--hand);margin:4px 0 0;line-height:1}
+.letter .after{display:flex;justify-content:flex-end;margin-top:22px}
+</style>
+<section class="room" id="letter" aria-label="The letter">
+  <button class="env" id="env" aria-label="Break the seal and open the letter">
+    <svg viewBox="0 0 520 330" aria-hidden="true">
+      <rect x="6" y="6" width="508" height="318" rx="4" fill="#e7d6b1" stroke="#b49a6c"/>
+      <path d="M6 10 L260 190 L514 10" fill="#dcc89d" stroke="#b49a6c" stroke-width="1.5"/>
+      <path d="M6 324 L210 160 M514 324 L310 160" stroke="#c4ab7d" stroke-width="1.5"/>
+      <text x="40" y="290" font-family="Caveat,cursive" font-size="26" fill="#22418a">To the Founding Fathers, by hand.</text>
+      <g id="seal">
+        <path d="M260 146 c22-4 42 8 44 30 c4 22-10 42-32 46 c-22 6-46-4-50-28 c-6-24 14-46 38-48z" fill="#7a1524"/>
+        <circle cx="262" cy="186" r="28" fill="#93202f" stroke="#5b0d17" stroke-width="2"/>
+        <text x="262" y="196" text-anchor="middle" font-family="IM Fell English SC,serif" font-size="30" fill="#5b0d17">M</text>
+      </g>
+    </svg>
+  </button>
+  <p class="env-cap" id="envCap">Break the seal.</p>
+  <article class="letter doc" id="letterDoc">
+    <p class="kicker">Filed under: Correspondence, Sincere (rare)</p>
+    <h2>A Note of Unwarranted Gratitude to the Founding Fathers</h2>
+    <hr class="rule">
+    <div id="letterBody"></div>
+    <div class="after"><button class="btn" id="toLevy">There is one further matter</button></div>
+  </article>
+</section>
+
+<!-- ============ ROOM 5 · THE FINAL TRANSACTION ============ -->
+<style>
+.levy{max-width:760px;margin:0 auto}
+.levy .head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;font:17px "IM Fell English SC",serif;color:var(--wine)}
+.levy h2{font-size:clamp(32px,5.5vw,48px);margin:10px 0 12px}
+.levy .decree{font-size:22px;font-style:italic;max-width:56ch}
+.lines{width:100%;border-collapse:collapse;margin:22px 0 6px;font-size:19px}
+.lines td{padding:10px 4px;border-bottom:1px dashed #8a6a4a80;vertical-align:top}
+.lines td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:14px}
+.lines tr.total td{border-top:2px solid var(--ink);border-bottom:3px double var(--ink);font-weight:700;font-size:22px}
+.pay{margin-top:22px;border:1px solid var(--gold);background:#fffaf080;padding:18px}
+.pay dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0 0 14px}
+.pay dt{font-family:"IM Fell English SC",serif;color:var(--wine)}.pay dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fine{font-size:16px;color:var(--soft);font-style:italic;margin-top:18px}
+.restart{display:block;margin:34px auto 0;background:none;border:0;color:#c9b38a;font-family:"IM Fell English",serif;font-style:italic;font-size:18px;min-height:44px;text-decoration:underline}
+</style>
+<section class="room" id="levy" aria-label="The final transaction">
+  <div class="levy doc">
+    <div class="head"><span>Office of the Bursar</span><span>Levy Notice No. 001</span></div>
+    <h2>The Transport Levy</h2>
+    <p class="decree">Having successfully contributed to my intellectual development, the Society is hereby invited to contribute to my transportation expenses.</p>
+    <div class="scroll"><table class="lines" id="levyLines"></table></div>
+    <div class="pay" id="pay">
+      <p style="margin-top:0">Members wishing to settle their account honourably may request the payment particulars below.</p>
+      <div id="payBody"></div>
+    </div>
+    <p class="fine">This levy is voluntary in the same way that responding to an insult in the group chat was voluntary.</p>
+  </div>
+  <button class="restart" id="restart">Return to the entrance</button>
+</section>
+
+<script>
+{
+/* ================= EDIT HERE ================= */
+const CONFIG = {
+  author: "Dyvyne",
+  joined: "2017",
+  firstWords: "idk wot u want me 2 do",
+  // Payment details stay hidden until a member clicks to reveal them.
+  // Leave number blank to show "ask the author privately" instead of publishing it.
+  bank: { name: "OPay", accountName: "", number: "" },
+  levyAmount: "₦ ______",   // e.g. "₦15,000"
+  members: [
+    { name: "Jay", role: "Founder · Chief Examiner", note: "Ran the society like a headmaster who had never once been asked to. Corrected grammar mid-argument. Won most of them anyway." },
+    { name: "Lucifer", role: "Deputy · Keeper of the Darker Arts", note: "Specialist in the reply that arrives three seconds late and ends the conversation. Name entirely deserved." },
+    { name: "The Rest of the Bench", role: "Fellows of the Society", note: "Supplied the crowd noise, the screenshots and the cruel little “😂” that confirmed a retort had landed." },
+    { name: "Dyvyne", role: "Admitted 2017 · Former Junior Member", note: "Arrived with “idk wot u want me 2 do”. Left with a vocabulary, a sense of irony and an unnerving calm." }
+  ],
+  letter: [
+    "<span class='sal'>Gentlemen,</span>",
+    "Let the record show that I did not join MISFITS looking for an education. I arrived, as the archive confirms, with the words <em>“idk wot u want me 2 do”</em>: no capital letters, no punctuation and, frankly, no plan.",
+    "Nobody told me what to do. You simply did it in front of me, every day, at length, with adjectives. I watched people take each other apart over football, over grammar and over absolutely nothing, and I noticed that the one who stayed calm usually won.",
+    "That is how I learnt that the deadliest reply is rarely the loudest. That a pause can be a weapon. That “I see” is a complete sentence, and occasionally a funeral.",
+    "I would love to say you were always kind to me. The Society's commitment to historical accuracy will not allow it. You were, at various points, condescending, merciless and correct, and the last one was the most irritating.",
+    "But somewhere between being roasted and learning to roast back, something happened. I started reading more carefully. Choosing my words on purpose. Spotting irony before it spotted me. The way I argue, the way I write, the composure I can keep when someone is working very hard to take it from me: a good deal of that was built in that group, by people who never once meant to teach me anything.",
+    "So this is a thank-you you did not ask for, for lessons you did not know you were giving. Years later, I still carry them. You never issued certificates. Consider this website my graduation.",
+    "<span class='sal'>With great affection and only some lingering resentment,</span>"
+  ]
+};
+/* ============================================= */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const go = id => { document.querySelectorAll(".room").forEach(r => r.classList.toggle("on", r.id === id)); window.scrollTo({top:0,behavior:"smooth"}); try{localStorage.setItem("misfits-room",id)}catch(e){} };
+
+/* ---------- Entrance & riddle ---------- */
+let tries = 0;
+$("#askAdmit").addEventListener("click", () => { $("#riddle").classList.add("on"); $("#askAdmit").hidden = true; $("#riddleIn").focus(); });
+$("#riddleForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const a = $("#riddleIn").value.trim().toLowerCase(), v = $("#riddleV");
+  if (!a) { v.className = "verdict bad"; v.textContent = "Silence is admirable, but it is not an answer."; return; }
+  if (/argu|debate|disput|quarrel/.test(a)) {
+    v.className = "verdict good"; v.textContent = "Correct. An argument. You may proceed to examination.";
+    setTimeout(() => { go("exam"); renderExam(); }, 1100); return;
+  }
+  tries++;
+  const lines = [
+    "“" + a + "”? The porter writes this down so that he may laugh at it later.",
+    "Wrong again. A hint: it is the Society's principal sport, and football comes second.",
+    "The porter sighs, consults his pocket-watch, and lets you in anyway. Standards are not what they were."
+  ];
+  v.className = "verdict bad"; v.textContent = lines[Math.min(tries - 1, 2)];
+  if (tries >= 3) setTimeout(() => { go("exam"); renderExam(); }, 1800);
+});
+
+/* ---------- Examinations ---------- */
+const EXAMS = [
+  { dept: "The Department of Verbal Warfare · Examination 001", title: "Choose your weapon.",
+    text: "Someone says something subtly insulting, then insists they are only joking. Which response demonstrates the greatest composure?",
+    opts: [
+      { t: "“You're very stupid.”", r: "Accurate, perhaps. Composed, no. The examiner deducts a mark and a portion of your dignity." },
+      { t: "“I see. Your humour appears to require a rather generous interpretation.”", ok: true, r: "Exquisite. No raised voice, no swear word, and yet a small part of them has died. Full marks." },
+      { t: "“Shut up.”", r: "Two words, zero craftsmanship. The Society did not raise you like this." },
+      { t: "“Okay.”", r: "A bold choice. Unfortunately it reads as surrender, not menace. Try again." }
+    ] },
+  { dept: "The Department of Interpretation · Examination 002", title: "Read the room.",
+    text: "Someone says: “You're certainly confident for someone who knows so little.” Is this…",
+    opts: [
+      { t: "A compliment.", ok: true, r: "Technically, yes. They did call you confident. Optimism this stubborn is its own kind of rhetoric." },
+      { t: "A declaration of war.", ok: true, r: "Correct. Sharpen your quill. Reply only after a dignified pause." },
+      { t: "An invitation to improve your vocabulary.", ok: true, r: "The most correct answer of all. This is precisely how most of us were recruited." }
+    ], any: true },
+  { dept: "The Vocabulary Department · Examination 003", title: "Name the weapon.",
+    text: "Which word describes a quick, clever reply that ends an exchange so thoroughly nobody else bothers to type?",
+    opts: [
+      { t: "Banter", r: "Banter is the warm-up. We are asking about the finishing blow." },
+      { t: "Riposte", ok: true, r: "Riposte. Borrowed from fencing, where the counter-thrust is the one that lands. Welcome, Fellow." },
+      { t: "Vibes", r: "The examiner removes his spectacles and stares at you for a long time." },
+      { t: "“Ehn”", r: "Devastating in person. Inadmissible in writing." }
+    ] }
+];
+let ex = 0;
+const renderExam = () => {
+  const E = EXAMS[ex];
+  $("#exDept").textContent = E.dept; $("#exTitle").textContent = E.title; $("#exText").textContent = E.text;
+  $("#pips").innerHTML = EXAMS.map((_, i) => `<i class="${i < ex ? "done" : ""}"></i>`).join("");
+  $("#exOpts").innerHTML = E.opts.map((o, i) => `<button class="opt" data-i="${i}" data-k="${"ABCD"[i]}">${esc(o.t)}</button>`).join("");
+  $("#exRemark").classList.remove("on"); $("#exNext").hidden = true;
+};
+$("#exOpts").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b || b.classList.contains("wrong")) return;
+  const E = EXAMS[ex], o = E.opts[+b.dataset.i];
+  if (!$("#exNext").hidden) return;
+  const r = $("#exRemark"); r.classList.remove("on"); void r.offsetWidth; r.textContent = o.r; r.classList.add("on");
+  if (o.ok) {
+    b.classList.add("right");
+    $("#exNext").hidden = false; $("#exNext").textContent = ex === EXAMS.length - 1 ? "Collect your admission" : "Proceed";
+    $("#exNext").focus();
+  } else b.classList.add("wrong");
+});
+$("#exNext").addEventListener("click", () => {
+  if (ex < EXAMS.length - 1) { ex++; renderExam(); return; }
+  $("#pips").innerHTML = EXAMS.map(() => `<i class="done"></i>`).join("");
+  $("#stamp").classList.add("on"); $("#exNext").hidden = true;
+  $("#exRemark").textContent = "You have been admitted to the Misfits Society. The archive is now open to you.";
+  setTimeout(() => go("archive"), 1700);
+});
+
+/* ---------- Archive ---------- */
+const DEPTS = [
+  { id: "fathers", no: "Drawer I", t: "The Founding Fathers", s: "A register of the men responsible. Some of them will deny it.", body: () => `
+    <h3 id="dosTitle">The Founding Fathers</h3><p class="lede">Register of members, as recorded by the junior member they underestimated.</p>
+    <div class="members">${CONFIG.members.map(m => `<div class="member"><h4>${esc(m.name)}</h4><p class="role">${esc(m.role)}</p><p>${esc(m.note)}</p></div>`).join("")}</div>
+    <p class="note" style="margin-top:18px">membership was never formally revoked. you are all still on the books.</p>` },
+  { id: "retort", no: "Drawer II", t: "The Art of the Retort", s: "Six principles of verbal combat, as observed in the wild.", body: () => `
+    <h3 id="dosTitle">The Art of the Retort</h3><p class="lede">Principles never written down by the Society, transcribed here from years of painful observation.</p>
+    <ol class="maxims">
+      <li><span>Never raise your voice. Raise your vocabulary.<small>Capital letters are an admission of defeat.</small></span></li>
+      <li><span>The pause is part of the reply.<small>Answering instantly says you were hurt. Answering in four minutes says you were bored.</small></span></li>
+      <li><span>Agree with them, then keep going.<small>“You're right. That is exactly what someone in your position would say.”</small></span></li>
+      <li><span>Precision wounds more than volume.<small>One correctly chosen adjective outweighs a paragraph of abuse.</small></span></li>
+      <li><span>If you must explain the joke, you have already lost the argument.</span></li>
+      <li><span>Leave the room composed.<small>Whoever is still calm at the end has won, regardless of the facts.</small></span></li>
+    </ol>` },
+  { id: "vocab", no: "Drawer III", t: "The Vocabulary Department", s: "Words acquired under duress. Tap each card to read its definition.", body: () => `
+    <h3 id="dosTitle">The Vocabulary Department</h3><p class="lede">Words the junior member had to look up quietly before replying. Tap a card to open it.</p>
+    <div class="words">${[
+      ["Sardonic","Grimly mocking. The Society's native tongue."],
+      ["Facetious","Treating serious matters with deliberately silly humour. See: every reply to a serious question."],
+      ["Pedantic","Overly concerned with small details. See: correcting someone's spelling to win an argument about football."],
+      ["Insouciant","Casually unbothered. The ideal state to be in while someone else types in capitals."],
+      ["Condescending","Kindly reminding someone that you are better than them. The Society's preferred form of mentorship."],
+      ["Riposte","A quick, clever counter-attack. The reason anyone stayed in the group."]
+    ].map(w => `<button class="word"><b>${w[0]}</b><i>Tap to reveal</i><span>${w[1]}</span></button>`).join("")}</div>` },
+  { id: "school", no: "Drawer IV", t: "The School of Unsolicited Intellectual Development", s: "One student. No syllabus. A surprisingly strong final report.", body: () => `
+    <h3 id="dosTitle">School of Unsolicited Intellectual Development</h3><p class="lede">Academic report for ${esc(CONFIG.author)}. Enrolled ${esc(CONFIG.joined)} without consent. Tuition: unpaid, in both directions.</p>
+    <div class="scroll"><table class="report"><thead><tr><th>Subject</th><th>${esc(CONFIG.joined)}</th><th>Today</th><th>Examiner's remark</th></tr></thead><tbody>
+      <tr><td>Spelling</td><td>“wot”</td><td>“what”</td><td>a full two letters of progress. well done.</td></tr>
+      <tr><td>Rhetoric</td><td>F</td><td>A</td><td>now argues in complete paragraphs. alarming.</td></tr>
+      <tr><td>Irony</td><td>Did not understand the question</td><td>Distinction</td><td>has begun using it against the faculty.</td></tr>
+      <tr><td>Composure</td><td>Replied in capitals</td><td>Remains unbothered</td><td>the faculty is mildly afraid.</td></tr>
+      <tr><td>Football</td><td>Attended</td><td>Still attending</td><td>opinions remain unchanged and incorrect.</td></tr>
+    </tbody></table></div>
+    <p class="note" style="margin-top:16px">overall: exceeded every expectation, chiefly because there were none.</p>` },
+  { id: "football", no: "Drawer V", t: "The Football Department", s: "Because apparently academics must also chase leather.", body: () => `
+    <h3 id="dosTitle">The Football Department</h3><p class="lede">Official match programme, recovered in good condition from the Society's archive.</p>
+    <div class="prog">
+      <div class="prog-cover"><div class="price"><span>Official Programme</span><span>Price: one opinion</span></div>
+        <h4>Misfits F.C.</h4><p class="vs">The Class of 2017<br>versus Common Sense</p>
+        <svg class="pitch" viewBox="0 0 300 200" aria-label="Formation 4-3-3-1 drawn on a pitch">
+          <g fill="none" stroke="#d9b878aa" stroke-width="1.5"><rect x="10" y="10" width="280" height="180"/><line x1="150" y1="10" x2="150" y2="190"/><circle cx="150" cy="100" r="24"/><rect x="10" y="60" width="36" height="80"/><rect x="254" y="60" width="36" height="80"/></g>
+          <g fill="#efe3c8">${[[30,100],[70,40],[70,80],[70,120],[70,160],[125,60],[125,100],[125,140],[185,50],[185,100],[185,150],[245,100]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="7"/>`).join("")}</g>
+          <circle cx="245" cy="100" r="11" fill="none" stroke="#d9b878" stroke-width="1.5"/>
+        </svg>
+        <p class="vs" style="font-size:16px">The lone “1” up front is the unnecessarily complicated argument.</p>
+      </div>
+      <div class="sheet"><dl>
+        <dt>Manager</dt><dd>${esc(CONFIG.members[0].name)}</dd>
+        <dt>Assistant</dt><dd>${esc(CONFIG.members[1].name)}</dd>
+        <dt>Formation</dt><dd>4-3-3-1 unnecessarily complicated arguments</dd>
+        <dt>Philosophy</dt><dd>Win the argument. Lose the friendship. Repeat.</dd>
+        <dt>Home ground</dt><dd>The group chat</dd>
+        <dt>Training</dt><dd>Daily, uninvited</dd>
+        <dt>Honours</dt><dd>Every argument, as reported by the winner</dd>
+        <dt>Transfer policy</dt><dd>Nobody leaves. Some go quiet.</dd>
+      </dl>
+      <p class="note" style="margin-top:18px">club colours are burgundy and gold. nobody voted on this. it was decided by the website.</p></div>
+    </div>` }
+];
+const seen = new Set();
+$("#drawers").innerHTML = DEPTS.map(d => `<button class="drawer" data-id="${d.id}"><span class="no">${d.no}</span><span><h3>${d.t}</h3><span class="sub">${d.s}</span></span><span class="handle"></span></button>`).join("");
+const openDossier = html => { $("#dosBody").innerHTML = html; $("#dossier").classList.add("on"); document.body.style.overflow = "hidden"; $("#dosClose").focus(); };
+const closeDossier = () => { $("#dossier").classList.remove("on"); document.body.style.overflow = ""; updateProgress(); };
+const updateProgress = () => {
+  $("#progTxt").textContent = `${seen.size} of ${DEPTS.length} departments inspected`;
+  $("#progBar").style.width = (seen.size / DEPTS.length * 100) + "%";
+  document.querySelectorAll(".drawer").forEach(b => b.classList.toggle("seen", seen.has(b.dataset.id)));
+  if (seen.size === DEPTS.length) $("#envCall").classList.add("on");
+};
+$("#drawers").addEventListener("click", e => {
+  const b = e.target.closest(".drawer"); if (!b) return;
+  const d = DEPTS.find(x => x.id === b.dataset.id); seen.add(d.id); openDossier(d.body());
+});
+$("#dosBody").addEventListener("click", e => { const w = e.target.closest(".word"); if (w) w.classList.toggle("open"); });
+$("#dosClose").addEventListener("click", closeDossier);
+$("#dossier").addEventListener("click", e => { if (e.target.id === "dossier") closeDossier(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#dossier").classList.contains("on")) closeDossier(); });
+$("#secretBtn").addEventListener("click", () => openDossier(`
+  <h3 id="dosTitle" style="font-size:30px">A note in the margin</h3>
+  <p class="note" style="font-size:30px;margin:18px 0 8px">If ${esc(CONFIG.members[0].name)} is reading this, please know that this website was built without your supervision.</p>
+  <p class="note" style="font-size:30px;margin:0">Which is probably why it has turned out so well.</p>
+  <p class="kicker" style="text-align:right;margin-top:16px">— the management</p>`));
+$("#toLetter").addEventListener("click", () => go("letter"));
+
+/* ---------- Letter ---------- */
+$("#letterBody").innerHTML = CONFIG.letter.map(p => `<p>${p}</p>`).join("") + `<p class="sign">${esc(CONFIG.author)}</p><p class="kicker" style="margin-top:2px">Admitted ${esc(CONFIG.joined)} · Still unbothered</p>`;
+$("#env").addEventListener("click", () => {
+  const s = document.getElementById("seal"); s.style.transformOrigin = "262px 186px"; s.style.transformBox = "view-box"; s.classList.add("seal-break");
+  setTimeout(() => { $("#env").hidden = true; $("#envCap").hidden = true; $("#letterDoc").classList.add("on"); }, 650);
+});
+$("#toLevy").addEventListener("click", () => go("levy"));
+
+/* ---------- Levy ---------- */
+$("#levyLines").innerHTML = [
+  ["Tuition, " + CONFIG.joined + " to present", "Waived, generously"],
+  ["Damages for being called intellectually unserious", "Forgiven"],
+  ["Vocabulary supplied without request", "No charge"],
+  ["Emotional distress caused by the letter you just read", "Regrettable"],
+  ["Transportation of the author, one journey", CONFIG.levyAmount]
+].map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("") + `<tr class="total"><td>Amount due</td><td>${esc(CONFIG.levyAmount)}</td></tr>`;
+const B = CONFIG.bank;
+$("#payBody").innerHTML = `<button class="btn" id="reveal">Reveal payment particulars</button><div id="parts" hidden></div>`;
+$("#reveal").addEventListener("click", () => {
+  const p = $("#parts");
+  if (B.number) {
+    p.innerHTML = `<dl><dt>Bank</dt><dd>${esc(B.name)}</dd><dt>Account name</dt><dd>${esc(B.accountName || CONFIG.author)}</dd><dt>Account no.</dt><dd id="acct">${esc(B.number)}</dd></dl><div class="row"><button class="btn moss" id="copy">Copy account number</button><span id="copied" class="kicker" aria-live="polite"></span></div>`;
+    $("#copy").addEventListener("click", () => {
+      navigator.clipboard.writeText(B.number).then(() => { $("#copied").textContent = "Copied. The Bursar thanks you in advance."; })
+        .catch(() => { $("#copied").textContent = "Your browser refused. Kindly copy it by hand, as the founders would have."; });
+    });
+  } else {
+    p.innerHTML = `<p style="margin:0">For reasons of discretion, the particulars are issued privately. Kindly message ${esc(CONFIG.author)} directly and request them. The Bursar is expecting you.</p>`;
+  }
+  p.hidden = false; $("#reveal").hidden = true;
+});
+$("#restart").addEventListener("click", () => {
+  tries = 0; ex = 0; seen.clear(); updateProgress(); $("#envCall").classList.remove("on");
+  $("#riddle").classList.remove("on"); $("#askAdmit").hidden = false; $("#riddleIn").value = ""; $("#riddleV").textContent = "";
+  $("#stamp").classList.remove("on"); $("#env").hidden = false; $("#envCap").hidden = false; $("#letterDoc").classList.remove("on");
+  document.getElementById("seal").classList.remove("seal-break");
+  try{localStorage.removeItem("misfits-room")}catch(e){}
+  go("gate");
+});
+}
+</script>
+</body>
+</html>
